@@ -1,0 +1,28 @@
+meta {
+  name: F01 - Filter Pending done=0 (200)
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{baseUrl}}/api/tasks?done=0
+  body: none
+  auth: none
+}
+
+params:query {
+  done: 0
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test('Фильтр done=0 возвращает только невыполненные', function () {
+    expect(res.getStatus()).to.equal(200);
+    const items = res.getBody().data;
+    expect(items).to.be.an('array');
+    items.forEach(item => expect(item.done).to.equal(false));
+  });
+}

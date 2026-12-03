@@ -1,0 +1,31 @@
+meta {
+  name: T04 - PATCH Done True
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/api/tasks/{{taskId}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "done": true
+  }
+}
+
+tests {
+  test('Статус done изменён на true', function () {
+    expect(res.getStatus()).to.equal(200);
+    const task = res.getBody().data;
+    expect(task.done).to.equal(true);
+    expect(task.title).to.equal('API test 01');
+  });
+}

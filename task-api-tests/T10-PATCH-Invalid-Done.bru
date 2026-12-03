@@ -1,0 +1,29 @@
+meta {
+  name: T10 - PATCH Invalid Done (422)
+  type: http
+  seq: 9
+}
+
+patch {
+  url: {{baseUrl}}/api/tasks/{{taskId}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "done": "maybe"
+  }
+}
+
+tests {
+  test('Некорректный done возвращает 422 и errors.done', function () {
+    expect(res.getStatus()).to.equal(422);
+    expect(res.getBody().errors.done).to.be.an('array');
+  });
+}

@@ -1,0 +1,21 @@
+meta {
+  name: T06a - DELETE Task
+  type: http
+  seq: 10
+}
+
+delete {
+  url: {{baseUrl}}/api/tasks/{{taskId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test('Удаление завершено', function () {
+    expect(res.getStatus()).to.equal(204);
+  });
+}

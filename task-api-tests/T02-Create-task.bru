@@ -1,0 +1,42 @@
+meta {
+  name: T02 - Create task (POST)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/tasks
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "title": "API test 01",
+    "done": false
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 201) {
+    bru.setVar("taskId", res.getBody().data.id);
+  }
+}
+
+tests {
+  test('Создана запись', function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+
+  test('Ответ соответствует контракту', function () {
+    const task = res.getBody().data;
+    expect(task.id).to.be.a('number');
+    expect(task.title).to.equal('API test 01');
+    expect(task.done).to.equal(false);
+  });
+}

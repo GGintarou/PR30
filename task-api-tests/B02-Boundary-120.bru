@@ -1,0 +1,28 @@
+meta {
+  name: B02 - Boundary Title 120 chars (201)
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{baseUrl}}/api/tasks
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "title": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  }
+}
+
+tests {
+  test('Длина 120 символов допустима (201)', function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+}

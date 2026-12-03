@@ -1,0 +1,31 @@
+meta {
+  name: T05 - PATCH Title Only
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/api/tasks/{{taskId}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "title": "API test 01 updated"
+  }
+}
+
+tests {
+  test('Изменён только title, done сохранился', function () {
+    expect(res.getStatus()).to.equal(200);
+    const task = res.getBody().data;
+    expect(task.title).to.equal('API test 01 updated');
+    expect(task.done).to.equal(true);
+  });
+}

@@ -1,0 +1,26 @@
+meta {
+  name: F03 - Filter Invalid done=wrong (422)
+  type: http
+  seq: 18
+}
+
+get {
+  url: {{baseUrl}}/api/tasks?done=wrong
+  body: none
+  auth: none
+}
+
+params:query {
+  done: wrong
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test('Некорректный фильтр возвращает 422 и errors.done', function () {
+    expect(res.getStatus()).to.equal(422);
+    expect(res.getBody().errors.done).to.be.an('array');
+  });
+}

@@ -1,0 +1,29 @@
+meta {
+  name: T07 - POST Empty Title (422)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/tasks
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "title": ""
+  }
+}
+
+tests {
+  test('Пустой title возвращает 422 и errors.title', function () {
+    expect(res.getStatus()).to.equal(422);
+    expect(res.getBody().errors.title).to.be.an('array');
+  });
+}

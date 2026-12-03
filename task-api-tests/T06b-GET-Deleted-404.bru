@@ -1,0 +1,21 @@
+meta {
+  name: T06b - GET Deleted Task (404)
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/api/tasks/{{taskId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test('Удалённая запись возвращает 404', function () {
+    expect(res.getStatus()).to.equal(404);
+  });
+}

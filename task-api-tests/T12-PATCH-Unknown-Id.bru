@@ -1,0 +1,28 @@
+meta {
+  name: T12 - PATCH Unknown ID (404)
+  type: http
+  seq: 13
+}
+
+patch {
+  url: {{baseUrl}}/api/tasks/999999
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "done": true
+  }
+}
+
+tests {
+  test('PATCH неизвестного id возвращает 404', function () {
+    expect(res.getStatus()).to.equal(404);
+  });
+}

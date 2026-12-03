@@ -1,0 +1,25 @@
+meta {
+  name: T03 - GET Task by ID
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/tasks/{{taskId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test('Задача получена по id', function () {
+    expect(res.getStatus()).to.equal(200);
+    const task = res.getBody().data;
+    expect(task.id).to.equal(Number(bru.getVar('taskId')));
+    expect(task.title).to.equal('API test 01');
+    expect(task.done).to.equal(false);
+  });
+}

@@ -1,0 +1,21 @@
+meta {
+  name: T11 - GET Unknown ID (404)
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{baseUrl}}/api/tasks/999999
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test('Неизвестный id возвращает 404', function () {
+    expect(res.getStatus()).to.equal(404);
+  });
+}

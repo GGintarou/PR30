@@ -1,0 +1,29 @@
+meta {
+  name: T09 - POST Title 121 chars (422)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/tasks
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "title": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+}
+
+tests {
+  test('Длина 121 символ возвращает 422', function () {
+    expect(res.getStatus()).to.equal(422);
+    expect(res.getBody().errors.title).to.be.an('array');
+  });
+}

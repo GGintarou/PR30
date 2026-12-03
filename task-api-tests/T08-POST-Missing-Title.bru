@@ -1,0 +1,27 @@
+meta {
+  name: T08 - POST Missing Title (422)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/tasks
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {}
+}
+
+tests {
+  test('Отсутствующий title возвращает 422', function () {
+    expect(res.getStatus()).to.equal(422);
+    expect(res.getBody().errors.title).to.be.an('array');
+  });
+}
